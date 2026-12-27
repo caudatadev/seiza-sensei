@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seiza Sensei — ensina meu pai, guarda ele dos golpes</title>
+<meta name="description" content="Agente pessoal que ensina informática ao meu pai e manda clones descartáveis caírem nos golpes no lugar dele.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,760;1,9..144,560&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <p class="brand">Seiza Sensei <span class="brand-jp" lang="ja">正座</span></p>
+  <p class="topbar-status"><span class="dot" aria-hidden="true"></span><span data-i18n="topbar.status">De plantão no Sprite</span></p>
+  <p class="topbar-note" data-i18n="topbar.note">Demo pública · dados fictícios</p>
+  <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+    <button type="button" id="langEn" data-lang="en" aria-pressed="false"
+            aria-label="Mudar para inglês" data-i18n-attr="aria-label:lang.switchEn">EN</button>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <button type="button" id="langPt" data-lang="pt" aria-pressed="true"
+            aria-label="Mudar para português" data-i18n-attr="aria-label:lang.switchPt">PT</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker" data-i18n="hero.kicker">Agente pessoal · feito para o meu pai</p>
+    <h1 data-i18n-html="hero.title">Ela ensina.<br><em>Ela guarda.</em></h1>
+    <p class="lead" data-i18n-html="hero.lead">De dia, uma aula de informática por vez, no ritmo dele.
+      Quando chega mensagem de golpe, ela <strong>não clica</strong>: manda um
+      <strong>clone descartável</strong> cair na armadilha no lugar dele,
+      lê o relatório e destrói o clone.</p>
+    <ul class="hero-facts">
+      <li data-i18n-html="hero.fact1"><strong>Mora</strong> num Sprite da Fly.io — dorme, acorda e lembra</li>
+      <li data-i18n-html="hero.fact2"><strong>Fala</strong> em voz alta, sem pressa — português ou inglês</li>
+      <li data-i18n-html="hero.fact3"><strong>Um clone</strong> por golpe. Nenhuma chave dentro da máquina</li>
+    </ul>
+  </div>
+  <figure class="hero-figure portrait">
+    <img src="seiza-salute-final.webp" width="800" height="800"
+         alt="Seiza Sensei batendo continência, cabelo rosa e chamas azuis ao redor"
+         data-i18n-attr="alt:hero.imgAlt">
+    <span class="hanko" lang="ja" aria-hidden="true">正座</span>
+    <figcaption><span data-i18n="hero.caption">Continência feita. O dojo está aberto.</span><span class="photo-credit" data-i18n="photo.credit">Arte: @MorryEvans</span></figcaption>
+  </figure>
+</section>
+
+<section class="belt-strip" id="beltStrip" aria-label="Progresso do pai no dojo" data-i18n-attr="aria-label:belt.ariaLabel">
+  <div class="belt-head">
+    <p class="belt-label" data-i18n="belt.label">Progresso do pai</p>
+    <p class="belt-name" id="beltName" data-i18n="belt.namePlaceholder">Faixa —</p>
+  </div>
+  <div class="belt-track" role="img" aria-label="Barra de progresso da faixa" data-i18n-attr="aria-label:belt.trackLabel">
+    <div class="belt-fill" id="xpBar"></div>
+  </div>
+  <div class="belt-meta">
+    <p class="xp" id="xpLabel">0 XP</p>
+    <p class="xp-next" id="xpNext"></p>
+  </div>
+</section>
+
+<main>
+  <section class="section section-paper" id="lessonCard" aria-labelledby="lessonHeading">
+    <div class="section-head">
+      <p class="section-num" aria-hidden="true">01</p>
+      <div>
+        <p class="section-kicker" data-i18n="lesson.kicker">Aula</p>
+        <h2 id="lessonHeading" data-i18n="lesson.heading">A aula de hoje</h2>
+      </div>
+    </div>
+    <p class="lesson-rhythm" data-i18n="lesson.rhythm">Uma aula por dia. Concluiu, ganhou XP e a faixa avança.</p>
+    <div class="lesson-grid">
+      <div class="lesson-main">
+        <h3 id="lessonTitle" data-i18n="lesson.loading">Carregando…</h3>
+        <p class="lesson-body" id="lessonBody"></p>
+        <p class="lesson-meta" id="lessonMeta"></p>
+        <div class="row">
+          <button id="speakLesson" class="primary" data-i18n="lesson.speakBtn">Ouvir a Sensei ler</button>
+          <button id="completeLesson" class="secondary" data-i18n="lesson.completeBtn">Terminei a aula · +10 XP</button>
+        </div>
+        <p class="feedback" id="lessonFeedback" role="status"></p>
+        <p class="lesson-tomorrow" id="lessonTomorrow" hidden></p>
+        <div class="lesson-week" id="lessonWeek" aria-label="Semana do dojo: dias com aula concluída" data-i18n-attr="aria-label:lesson.weekLabel"></div>
+      </div>
+      <figure class="lesson-figure portrait">
+        <img src="seiza-tea-final.webp" width="800" height="800" loading="lazy"
+             alt="Seiza Sensei ajoelhada em seiza, segurando uma xícara de chá com as duas mãos"
+             data-i18n-attr="alt:lesson.imgAlt">
+        <figcaption><span data-i18n="lesson.caption">Sem pressa. Um gole, uma aula.</span><span class="photo-credit" data-i18n="photo.credit">Arte: @MorryEvans</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guardHeading">
+    <div class="section-head">
+      <p class="section-num" aria-hidden="true">02</p>
+      <div>
+        <p class="section-kicker" data-i18n="guard.kicker">Guarda</p>
+        <h2 id="guardHeading" data-i18n="guard.heading">Caixa de entrada vigiada</h2>
+      </div>
+    </div>
+    <p class="section-intro" data-i18n="guard.intro">As mensagens chegam e a Sensei lê primeiro.
+      Se for golpe, o aviso vem antes do clique — aqui, com mensagens simuladas.</p>
+    <div id="inbox" class="inbox">
+      <p class="inbox-empty" data-i18n="inbox.empty">Nenhuma mensagem ainda. A Sensei está de olho.</p>
+    </div>
+    <div class="row">
+      <button id="nextMessage" class="primary" data-i18n="guard.nextBtn">Simular uma mensagem chegando</button>
+      <button id="speakInbox" class="secondary" disabled data-i18n="guard.speakBtn">Ouvir o aviso da guarda</button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="judgeHeading">
+    <div class="section-head">
+      <p class="section-num" aria-hidden="true">03</p>
+      <div>
+        <p class="section-kicker" data-i18n="judge.kicker">Modo juiz</p>
+        <h2 id="judgeHeading" data-i18n="judge.heading">Tente enganar a Sensei</h2>
+      </div>
+    </div>
+    <div class="judge-grid">
+      <div class="judge-main">
+        <p class="section-intro" data-i18n="judge.intro">Cole uma mensagem suspeita, com link se tiver.
+          Ela nunca abre o link no computador dela: um batedor descartável
+          inspeciona em isolamento e é destruído em seguida.</p>
+        <label class="field-label" for="judgeText" data-i18n="judge.fieldLabel">Mensagem suspeita</label>
+        <textarea id="judgeText" rows="4"
+          placeholder="Ex.: URGENTE, sua conta foi bloqueada. Confirme agora em banco-falso.xyz"
+          data-i18n-attr="placeholder:judge.placeholder"></textarea>
+        <div class="row">
+          <button id="analyzeBtn" class="primary" data-i18n="judge.analyzeBtn">Mandar o batedor</button>
+          <button id="speakVerdict" class="secondary" data-i18n="judge.speakBtn">Ouvir o veredito</button>
+        </div>
+        <div id="scoutSteps" class="scout" aria-live="polite"></div>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+        <div id="linkReport" class="link-report" aria-live="polite"></div>
+      </div>
+      <figure class="judge-figure portrait">
+        <img src="seiza-meditate-final.webp" width="800" height="800" loading="lazy"
+             alt="Seiza Sensei meditando de olhos fechados, cercada por chamas azuis"
+             data-i18n-attr="alt:judge.imgAlt">
+        <figcaption><span data-i18n="judge.caption">De olhos fechados, ela escuta. Quem abre o link é o clone.</span><span class="photo-credit" data-i18n="photo.credit">Arte: @MorryEvans</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="logHeading">
+    <div class="section-head">
+      <p class="section-num" aria-hidden="true">04</p>
+      <div>
+        <p class="section-kicker" data-i18n="log.kicker">Registro</p>
+        <h2 id="logHeading" data-i18n="log.heading">Livro do dojo</h2>
+      </div>
+    </div>
+    <p class="section-intro" data-i18n="log.intro">Cada golpe analisado fica anotado. É assim que ela
+      reconhece o próximo — e que ele vê o quanto já aprendeu.</p>
+    <p class="scam-knowledge" id="scamKnowledge"></p>
+    <ul id="scamLog" class="log">
+      <li class="log-empty" data-i18n="log.empty">Nenhum golpe registrado ainda.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-line" data-i18n-html="footer.line">Seiza Sensei <span lang="ja">正座</span> — feita para o Fly.io Hack-mas.</p>
+  <p data-i18n="footer.body">Agente pessoal rodando num Sprite · voz via Deepgram,
+     pelo conector, sem chave na máquina · batedores descartáveis de verdade,
+     criados e destruídos a cada golpe.</p>
+</footer>
+
+<!-- Barra global da voz: aparece só enquanto a Sensei fala -->
+<div id="audioBar" class="audio-bar" role="region" aria-label="Controle da voz da Sensei" data-i18n-attr="aria-label:audio.barLabel" hidden>
+  <p class="audio-bar-label"><span class="dot" aria-hidden="true"></span><span data-i18n="audio.speaking">A Sensei está falando</span></p>
+  <p id="voiceNotice" class="voice-notice" role="status" hidden></p>
+  <div class="audio-bar-actions">
+    <button id="audioPause" class="primary" type="button" data-i18n="audio.pause">Pausar a Sensei</button>
+    <button id="audioStop" class="secondary" type="button" data-i18n="audio.stop">Parar</button>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
